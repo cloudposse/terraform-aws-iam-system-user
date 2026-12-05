@@ -60,3 +60,18 @@ output "ses_smtp_password_v4_ssm_path" {
   value       = local.ssm_enabled && var.ssm_ses_smtp_password_enabled ? local.smtp_password_ssm_path : null
   description = "The SSM Path under which the IAM User's SES SMTP password is stored"
 }
+
+output "access_key_id_ssm_arn" {
+  value       = local.ssm_enabled ? module.store_write[0].arn_map[local.key_id_ssm_path] : null
+  description = "The ARN of the SSM Parameter under which the IAM User's access key ID is stored"
+}
+
+output "secret_access_key_ssm_arn" {
+  value       = local.ssm_enabled ? module.store_write[0].arn_map[local.secret_ssm_path] : null
+  description = "The ARN of the SSM Parameter under which the IAM User's secret access key is stored"
+}
+
+output "ses_smtp_password_v4_ssm_arn" {
+  value       = local.ssm_enabled && var.ssm_ses_smtp_password_enabled ? module.store_write[0].arn_map[local.smtp_password_ssm_path] : null
+  description = "The ARN of the SSM Parameter under which the IAM User's SES SMTP password is stored"
+}

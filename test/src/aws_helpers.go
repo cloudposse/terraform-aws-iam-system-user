@@ -74,3 +74,18 @@ func AssertSSMParameterNotEmpty(t *testing.T, ssmClient *ssm.Client, output map[
 		}
 	}
 }
+
+func AssertSSMParameterARN(t *testing.T, ssmClient *ssm.Client, output map[string]interface{}, ssmPathOutput string, ssmARNOutput string) {
+
+	if assert.NotEmpty(t, output[ssmPathOutput], "Missing "+ssmPathOutput) &&
+		assert.NotEmpty(t, output[ssmARNOutput], "Missing "+ssmARNOutput) {
+
+		param, err := ssmClient.GetParameter(context.TODO(), &ssm.GetParameterInput{
+			Name: aws.String(output[ssmPathOutput].(string)),
+		})
+
+		if assert.Nil(t, err, "Unable to retrieve "+ssmPathOutput+" from SSM Parameter Store") {
+			assert.Equal(t, aws.ToString(param.Parameter.ARN), output[ssmARNOutput].(string))
+		}
+	}
+}
