@@ -197,10 +197,13 @@ data "aws_iam_policy_document" "s3_policy" {
 | Name | Description |
 |------|-------------|
 | <a name="output_access_key_id"></a> [access\_key\_id](#output\_access\_key\_id) | The access key ID |
+| <a name="output_access_key_id_ssm_arn"></a> [access\_key\_id\_ssm\_arn](#output\_access\_key\_id\_ssm\_arn) | The ARN of the SSM Parameter under which the IAM User's access key ID is stored |
 | <a name="output_access_key_id_ssm_path"></a> [access\_key\_id\_ssm\_path](#output\_access\_key\_id\_ssm\_path) | The SSM Path under which the IAM User's access key ID is stored |
 | <a name="output_secret_access_key"></a> [secret\_access\_key](#output\_secret\_access\_key) | When `ssm_enabled` is `false`, this is the secret access key for the IAM user.<br/>This will be written to the state file in plain-text.<br/>When `ssm_enabled` is `true`, this output will be empty to keep the value secure. |
+| <a name="output_secret_access_key_ssm_arn"></a> [secret\_access\_key\_ssm\_arn](#output\_secret\_access\_key\_ssm\_arn) | The ARN of the SSM Parameter under which the IAM User's secret access key is stored |
 | <a name="output_secret_access_key_ssm_path"></a> [secret\_access\_key\_ssm\_path](#output\_secret\_access\_key\_ssm\_path) | The SSM Path under which the IAM User's secret access key is stored |
 | <a name="output_ses_smtp_password_v4"></a> [ses\_smtp\_password\_v4](#output\_ses\_smtp\_password\_v4) | When `ssm_enabled` is false, this is the secret access key converted into an SES SMTP password<br/>by applying AWS's Sigv4 conversion algorithm. It will be written to the Terraform state file in plaintext.<br/>When `ssm_enabled` is `true`, this output will be empty to keep the value secure. |
+| <a name="output_ses_smtp_password_v4_ssm_arn"></a> [ses\_smtp\_password\_v4\_ssm\_arn](#output\_ses\_smtp\_password\_v4\_ssm\_arn) | The ARN of the SSM Parameter under which the IAM User's SES SMTP password is stored |
 | <a name="output_ses_smtp_password_v4_ssm_path"></a> [ses\_smtp\_password\_v4\_ssm\_path](#output\_ses\_smtp\_password\_v4\_ssm\_path) | The SSM Path under which the IAM User's SES SMTP password is stored |
 | <a name="output_ssm_enabled"></a> [ssm\_enabled](#output\_ssm\_enabled) | `true` when secrets are stored in SSM Parameter store,<br/>`false` when secrets are stored in Terraform state as outputs. |
 | <a name="output_user_arn"></a> [user\_arn](#output\_user\_arn) | The ARN assigned by AWS for this user |

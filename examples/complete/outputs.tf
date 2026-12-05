@@ -52,3 +52,18 @@ output "ses_smtp_password_v4_ssm_path" {
   value       = module.iam_system_user.ses_smtp_password_v4_ssm_path
   description = "The SSM Path under which the IAM User's SES SMTP password is stored"
 }
+
+output "access_key_id_ssm_arn" {
+  value       = module.iam_system_user.access_key_id_ssm_arn
+  description = "The ARN of the SSM Parameter under which the IAM User's access key ID is stored"
+}
+
+output "secret_access_key_ssm_arn" {
+  value       = module.iam_system_user.secret_access_key_ssm_arn
+  description = "The ARN of the SSM Parameter under which the IAM User's secret access key is stored"
+}
+
+output "ses_smtp_password_v4_ssm_arn" {
+  value       = module.iam_system_user.ses_smtp_password_v4_ssm_arn
+  description = "The ARN of the SSM Parameter under which the IAM User's SES SMTP password is stored"
+}

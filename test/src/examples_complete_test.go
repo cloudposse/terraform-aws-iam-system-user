@@ -85,10 +85,14 @@ func testExamplesCompleteWithKeyInSSM(t *testing.T, smtpPasswordEnabled bool) {
 		}
 	}
 	AssertSSMParameterNotEmpty(t, ssmClient, output, "secret_access_key_ssm_path")
+	AssertSSMParameterARN(t, ssmClient, output, "access_key_id_ssm_path", "access_key_id_ssm_arn")
+	AssertSSMParameterARN(t, ssmClient, output, "secret_access_key_ssm_path", "secret_access_key_ssm_arn")
 	if smtpPasswordEnabled {
 		AssertSSMParameterNotEmpty(t, ssmClient, output, "ses_smtp_password_v4_ssm_path")
+		AssertSSMParameterARN(t, ssmClient, output, "ses_smtp_password_v4_ssm_path", "ses_smtp_password_v4_ssm_arn")
 	} else {
 		AssertSSMParameterEmpty(t, ssmClient, output, "ses_smtp_password_v4_ssm_path")
+		assert.NotContains(t, outputKeys, "ses_smtp_password_v4_ssm_arn", "No SMTP password ARN should be output when it is not stored to SSM")
 	}
 
 	assert.NotContains(t, outputKeys, "secret_access_key", "Secrets should not be output when stored to SSM")
